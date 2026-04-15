@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>일정 공유 & 습관 루틴 체크</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Team Productivity Portal</p>
+          <h1>나이스루틴</h1>
+        </div>
+        <div class="topbar-meta">
+          <span class="meta-chip">부서 공용 보드</span>
+          <span id="today-label" class="meta-chip"></span>
+        </div>
+      </header>
+
+      <section class="dashboard-grid">
+        <article class="panel panel-wide">
+          <div class="panel-head">
+            <h2>일정 캘린더</h2>
+            <div class="calendar-nav">
+              <button id="prev-month-btn" class="icon-btn" type="button" aria-label="이전 달">◀</button>
+              <strong id="calendar-title">2026년 4월</strong>
+              <button id="next-month-btn" class="icon-btn" type="button" aria-label="다음 달">▶</button>
+            </div>
+          </div>
+          <div class="weekday-row" aria-hidden="true">
+            <span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span>
+          </div>
+          <div id="calendar-grid" class="calendar-grid" aria-label="월간 캘린더"></div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head">
+            <h2>일정 등록</h2>
+          </div>
+          <form id="schedule-form" class="form-grid">
+            <label>
+              일정 제목
+              <input type="text" id="schedule-title" placeholder="예: 분기 전략 회의" required />
+            </label>
+            <label>
+              날짜
+              <input type="date" id="schedule-date" required />
+            </label>
+            <label>
+              시간
+              <input type="time" id="schedule-time" required />
+            </label>
+            <button type="submit" class="btn primary">일정 추가</button>
+          </form>
+          <ul id="schedule-list" class="list"></ul>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head">
+            <h2>습관 루틴</h2>
+            <span id="habit-progress-text" class="meta-chip">0% 완료</span>
+          </div>
+          <form id="habit-form" class="inline-form">
+            <input type="text" id="habit-name" placeholder="예: 30분 운동" required />
+            <button type="submit" class="btn">루틴 추가</button>
+          </form>
+          <div class="progress-wrap" aria-hidden="true">
+            <div id="habit-progress-bar" class="progress-bar"></div>
+          </div>
+          <ul id="habit-list" class="list"></ul>
+        </article>
+      </section>
+    </main>
+
+    <script src="main.js"></script>
+  </body>
+</html>
